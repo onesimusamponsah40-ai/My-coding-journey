@@ -1,37 +1,44 @@
-#create a list to store the list of things in it
+import tkinter as tk
 
-list = []
-#a loop to keep the program running
-while True:
-    print("\nType","\ndone:to save and exit","\nadd:to add something to the list","\nremove: to take something out\n")#instructions to help the user
+window = tk.Tk()
+window.title("TO-DO list app")
+window.geometry("500x600")
+window.config(bg="white")
+
+
+def add_item():
+    item = user_entry.get()
+    if item:
+        list_listbox.insert(tk.END,item)
+        user_entry.delete(0,tk.END)
+def remove_item():
+    pick = list_listbox.curselection()
+    if pick:
+        list_listbox.delete(pick[0])
+def clear_list():
+    list_listbox.delete(0,tk.END)
+def save_list():
+    with open("tasks.txt", "w") as f:
+        for task in list_listbox.get(0, tk.END):
+            f.write(task + "\n")
+
+
+app_label = tk.Label(window, text="TO-DO List",background="blue")
+app_label.pack(side="top",anchor="w")
+list_listbox = tk.Listbox(window,background="lightgray",highlightbackground="purple",highlightthickness=3,width=50,height=20,fg="black")
+list_listbox.pack(padx=(10,10))
+user_entry = tk.Entry(window, width=30)
+user_entry.pack(pady=(20, 20))
+add_button = tk.Button(window, text="ADD",command=add_item)
+add_button.pack(pady=(20,20))
+Remove_button = tk.Button(window,text="REMOVE",command=remove_item)
+Remove_button.pack(pady=(20,20))
+clear_button = tk.Button(window,text="CLEAR",command=clear_list)
+clear_button.pack(pady=20)
+save__button = tk.Button(window,text="SAVE",command=save_list)
+save__button.pack(pady=20)
+
+
     
-    inst_input = input("pick one: ")#ask the user to pick one so the computer know what do with the item
-    if inst_input == "done":#This is to exit when the user type in done
-        task_input = input("did you finish the task(y/n): ")
-        if task_input == "y":
-            print("Good job!")
-            break
-        else:
-            print("you sure")
-            continue
-#This is allow the computer to choice what to do with the item
-    if inst_input == "add":
-        user_input = input("what do you want to add to the list: ")
-        list.append(user_input)
-        print("\n",list,"\n")
-
-    elif inst_input == "remove":
-        user_input = input("what do you want to remove from the list: ")
-        if user_input in list:
-            list.remove(user_input)
-            print("\n",list,"\n")
-        else:
-            print("\nThat's not in the list")
-    else:
-        print("\nPick: add,remove or done")
-#print the list at the end so the user know what to do
-print("\n",list)
-
-
-
+window.mainloop()
 
